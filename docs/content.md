@@ -21,7 +21,7 @@ Stopgrad objectives appear in reinforcement learning, self-supervised representa
 M. C. Escher’s Relativity, showing an impossible space of interlocking staircases.
 
 ## escher_caption
-Standard training is like walking in valleys and hills (left), while stop-gradient objectives can create Escher-like optimization landscapes that shifts as you walk, with staircases looping forever. *Relativity*, M. C. Escher.
+Stop-gradient objectives can create Escher-like optimization landscapes that shifts as you walk, with staircases looping forever. *Relativity*, M. C. Escher.
 
 ## question_one
 Where do updates stop?
@@ -95,6 +95,15 @@ The optimized flow map composes the initial and true flow maps.
 
 ## handoff_intro
 Move optimization time \(\tau\) to see the hand-off in flow matching physical time from \(t\) to \(u\).
+
+## trajectory_heading
+Follow a trajectory through the hand-off.
+
+## trajectory_intro
+Fix physical endpoints \(t=0\) and \(u=1\), and move optimization time \(\tau\). Each arrow shows a local velocity; the colored curve follows the corresponding flow.
+
+## trajectory_note
+This is a one-dimensional illustrative example. The two velocity fields define toy initial and true flow maps; the plotted trajectory is their closed-form composition, evaluated numerically. Optimization time moves the hand-off, while the horizontal axis remains physical time.
 
 ## convergence_caveat
 The result is for functional semi-gradient flow under the paper’s regularity conditions. Improved MeanFlow and the slim self-distillation objectives additionally assume perfect flow-matching pretraining; the MeanFlow result does not.
