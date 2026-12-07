@@ -16,6 +16,7 @@ if missing or extra:
     raise SystemExit(f'Content headings do not match template. Missing: {sorted(missing)}; unused: {sorted(extra)}')
 
 def inline(value):
+    value = re.sub(r'<!--.*?-->', '', value, flags=re.S)
     value = escape(' '.join(value.strip().splitlines()), quote=True)
     value = value.replace('&lt;br&gt;', '<br>')
     value = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)', r'<a href="\2">\1</a>', value)

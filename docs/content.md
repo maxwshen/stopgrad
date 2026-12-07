@@ -12,7 +12,7 @@ Stationarity, convergence, and a case study on flow map learning
 Stop gradients change<br>*the rules of optimization.*
 
 ## intro_lead
-A stop gradient treats part of a computation as fixed during differentiation. It is simple to write down, but stopgrads can create Escher-like optimization landscapes that raise important questions about training behavior.
+A stop gradient blocks autodifferentiation. It is simple to write training objectives with stopgrads, but these can create Escher-like optimization landscapes that raise important questions about training behavior.
 
 ## intro_body
 Stopgrad objectives appear in reinforcement learning, self-supervised representation learning, and flow map training. Their updates need not follow the gradient of any scalar objective, so familiar intuitions about descending a loss do not always apply.
@@ -21,34 +21,36 @@ Stopgrad objectives appear in reinforcement learning, self-supervised representa
 M. C. Escher’s Relativity, showing an impossible space of interlocking staircases.
 
 ## escher_caption
-Following a local update direction need not lead downhill. *Relativity*, M. C. Escher.
+Standard training is like walking in valleys and hills (left), while stop-gradient objectives can create Escher-like optimization landscapes that shifts as you walk, with staircases looping forever. *Relativity*, M. C. Escher.
 
 ## question_one
 Where do updates stop?
 
 ## question_one_detail
-Are those fixed points the solutions we want?
+Are these fixed points the desired solution?
 
 ## question_two
-Do updates get there?
+Do updates ever get there?
 
 ## question_two_detail
 Does optimization converge to a fixed point?
 
 ## questions_context
-These questions are well understood for traditional gradient-based objectives. For stopgrad objectives, the usual tools may not apply, so both fixed points and convergence require new analysis.
+These questions are well understood for traditional gradient-based objectives, but not for stopgrad objectives.
 
 ## example_heading
-A target that refers back to the model.
+MeanFlow example: a stop-gradient regression target.
 
 ## example_intro
-MeanFlow is a generative modeling objective that regresses a model \(f\) against a target involving derivatives of the same model. Its forward-time objective is
+MeanFlow is a generative modeling objective that regresses a model \(f\) against a target involving derivatives of the same model.
 
 ## example_note
-Here \(x_t\) is a sample at physical time \(t\), \(\dot{x}_t\) its sample velocity, and \(\operatorname{sg}\) stops differentiation through the bracketed term. We show that the true flow map is the unique stationary point of this objective.
+Here \(x_t\) is a sample at physical time \(t\), \(\dot{x}_t\) its sample velocity, and \(\operatorname{sg}\) stops differentiation through the bracketed term.
+We prove for the first time that the true flow map is MeanFlow's unique fixed point.
+Interestingly, the stopgrad is necessary -- removing the stopgrad removes the true flow map as the unique fixed point.
 
 ## principle_heading
-A regression principle<br>*for fixed points.*
+Stopgrad regression principle is a general template for characterizing fixed points and uniqueness.
 
 ## principle_intro
 We identify a common structure in stopgrad objectives: a model regresses against a target that can itself depend on the model.
@@ -60,16 +62,27 @@ For an affine-in-label target \(T[f,y]\), consider
 Under the paper’s regularity assumptions, updates stop exactly when the model is a fixed point of the mean target:
 
 ## principle_note
-A fixed-point characterization does not by itself guarantee uniqueness or convergence. The paper establishes uniqueness for the flow map objectives considered.
+<!-- A fixed-point characterization does not by itself guarantee uniqueness or convergence. The paper establishes uniqueness for the flow map objectives considered. -->
+Before, fixed points needed to be characterized on a case-by-case basis for stopgrad objectives.
+We contribute a general template that quickly characterizes fixed points and uniqueness.
+
+## unification
+Our stopgrad regression principle unifies stopgrad objectives in reinforcement learning, flow maps, and diffusion samplers.
 
 ## design_heading
-Better stopgrad placement.
+Principled design of novel and efficient stopgrad objectives.
 
 ## design_body
 We use the principle to design slim Eulerian and Lagrangian self-distillation objectives with a characterized unique stationary point. Their stopgrad placement avoids second-order derivatives, reducing training memory while matching or improving FID in our experiments.
 
+## lsd_setup
+The original and slim Lagrangian self-distillation (LSD) terms differ in where they place the stop gradient:
+
+## lsd_note
+Here \(F(t,u,x)=x+(u-t)f(t,u,x)\). Slim LSD also stops gradients through the time derivative. Both variants are combined with a flow-matching loss; the unique true-flow fixed point for slim LSD uses that term as well.
+
 ## convergence_heading
-Convergence, via<br>*a moving hand-off.*
+Convergence Proof for MeanFlow & other Flow Map Objectives, via<br>*a closed-form result.*
 
 ## convergence_intro
 Before this work, convergence of these stopgrad flow map objectives was not established. To our knowledge, we give the first convergence proof for MeanFlow, improved MeanFlow, and our slim self-distillation objectives in this setting: functional semi-gradient flow has a closed-form solution composing the initial and true flow maps.
@@ -78,10 +91,10 @@ Before this work, convergence of these stopgrad flow map objectives was not esta
 As optimization time \(\tau\) increases, the interval handled by the initial model shrinks and \(F_\tau\) approaches the true flow map \(F^*\).
 
 ## handoff_heading
-Two clocks, one composition.
+The optimized flow map composes the initial and true flow maps.
 
 ## handoff_intro
-Move optimization time \(\tau\). The bar represents physical time from \(t\) to \(u\).
+Move optimization time \(\tau\) to see the hand-off in flow matching physical time from \(t\) to \(u\).
 
 ## convergence_caveat
 The result is for functional semi-gradient flow under the paper’s regularity conditions. Improved MeanFlow and the slim self-distillation objectives additionally assume perfect flow-matching pretraining; the MeanFlow result does not.

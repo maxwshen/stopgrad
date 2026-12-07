@@ -38,8 +38,13 @@
   </section>
   <section class="section" aria-labelledby="principle-title"><div class="section-label"><span>THE FIRST RESULT</span><span>02 / 04</span></div><div class="split-heading"><h2 id="principle-title">{{principle_heading}}</h2><p>{{principle_intro}}</p></div>
     <div class="principle-card"><p class="small-label">STOPGRAD REGRESSION PRINCIPLE · INFORMAL</p><p>{{principle_setup}}</p><div class="math">\[\mathcal{L}[f]=\tfrac12\,\mathbb E_{x,y}\left\|f(x)-\operatorname{sg}\{T[f,y](x)\}\right\|^2.\]</div><p>{{principle_result}}</p><div class="math accent-math">\[f^*(x)=T\!\left[f^*,\mathbb E[y\mid x]\right](x).\]</div><p class="footnote">{{principle_note}}</p></div>
-    <div class="applications"><div><span>01</span><strong>Reinforcement learning</strong><p>Bellman-style targets</p></div><div><span>02</span><strong>Flow maps</strong><p>MeanFlow and self-distillation</p></div><div><span>03</span><strong>Diffusion samplers</strong><p>Adjoint regression objectives</p></div></div>
-    <div class="design-note"><p class="small-label">FROM ANALYSIS TO DESIGN</p><h3>{{design_heading}}</h3><p>{{design_body}}</p></div>
+    <p class="unification">{{unification}}</p>
+    <div class="design-note"><p class="small-label">FROM ANALYSIS TO DESIGN</p><h3>{{design_heading}}</h3><p>{{design_body}}</p>
+      <p>{{lsd_setup}}</p>
+      <div class="lsd-equation"><p class="small-label">ORIGINAL LSD</p><div class="math">\[\mathcal L_{\mathrm{LSD\text{-}orig}}[f]=\tfrac12\,\mathbb E\!\left[\left\|f(t,u,x_t)+(u-t)\partial_u f(t,u,x_t)-\operatorname{sg}\!\left\{f\!\left(u,u,F(t,u,x_t)\right)\right\}\right\|^2\right].\]</div></div>
+      <div class="lsd-equation"><p class="small-label">SLIM LSD</p><div class="math">\[\mathcal L_{\mathrm{LSD\text{-}slim}}[f]=\tfrac12\,\mathbb E\!\left[\left\|f(t,u,x_t)+(u-t)\operatorname{sg}\!\left\{\partial_u f(t,u,x_t)\right\}-\operatorname{sg}\!\left\{f\!\left(u,u,F(t,u,x_t)\right)\right\}\right\|^2\right].\]</div></div>
+      <p class="example-note">{{lsd_note}}</p>
+    </div>
   </section>
   <section class="section" aria-labelledby="convergence-title"><div class="section-label"><span>THE SECOND RESULT</span><span>03 / 04</span></div><div class="split-heading"><h2 id="convergence-title">{{convergence_heading}}</h2><p>{{convergence_intro}}</p></div>
     <figure class="paper-figure"><img src="assets/convergence.png" alt="Eulerian and Lagrangian flow maps as compositions of the true flow and the initial model, with the hand-off moving as optimization proceeds."><figcaption>{{convergence_caption}}</figcaption></figure>
