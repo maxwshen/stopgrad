@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stopgrad optimization, fixed points, and convergence of flow map objectives.">
+  <title>How I learned to stop worrying and love StopGrads</title>
+  <link rel="stylesheet" href="style.css">
+  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="status-dot"></span> NEURIPS 2026 <span class="eyebrow-divider">/</span> RESEARCH PAPER</p>
+    <h1>{{hero_title}}</h1>
+    <p class="subtitle">{{hero_subtitle}}</p>
+    <div class="authors"><span>Max W. Shen<sup>1,*</sup></span><span>Mark Goldstein<sup>2,*</sup></span><span>Zichu Wang<sup>3</sup></span><span>Aahlad Puli<sup>4</sup></span><span>Rajesh Ranganath<sup>4</sup></span></div>
+    <p class="affiliations"><sup>1</sup> Genentech &nbsp; <sup>2</sup> Flatiron Institute &nbsp; <sup>3</sup> MIT &nbsp; <sup>4</sup> NYU &nbsp; · &nbsp; <sup>*</sup> Equal contribution</p>
+    <div class="actions"><a class="button button-dark" href="https://arxiv.org/abs/2609.16222">Read the paper <span>↗</span></a><a class="button button-light" href="https://github.com/maxwshen/stopgrad">View the code <span>↗</span></a><a class="button button-light" href="https://neurips.cc/virtual/2026/poster/149145">NeurIPS <span>↗</span></a></div>
+  </div>
+</header>
+<main>
+  <section class="intro section" aria-labelledby="intro-title">
+    <div class="section-label"><span>THE BIG PICTURE</span><span>01 / 04</span></div>
+    <div class="intro-grid"><div><h2 id="intro-title">{{intro_heading}}</h2><p class="lead">{{intro_lead}}</p><p>{{intro_body}}</p></div>
+    <figure class="escher-card"><img src="assets/staircase.png" alt="{{escher_alt}}"><figcaption>{{escher_caption}}</figcaption></figure></div>
+    <div class="questions"><div><span>01</span><p><strong>{{question_one}}</strong><br>{{question_one_detail}}</p></div><div><span>02</span><p><strong>{{question_two}}</strong><br>{{question_two_detail}}</p></div></div>
+    <p class="questions-context">{{questions_context}}</p>
+    <div class="example-card">
+      <p class="small-label">AN EXAMPLE · MEANFLOW</p>
+      <h3>{{example_heading}}</h3>
+      <p>{{example_intro}}</p>
+      <div class="math">\[\mathcal{L}_{\mathrm{MF}}[f]=\tfrac12\,\mathbb E\!\left[\left\|f(t,u,x_t)-\dot{x}_t-(u-t)\operatorname{sg}\!\left\{\partial_t f(t,u,x_t)+\partial_x f(t,u,x_t)\,\dot{x}_t\right\}\right\|^2\right].\]</div>
+      <p class="example-note">{{example_note}}</p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="principle-title"><div class="section-label"><span>THE FIRST RESULT</span><span>02 / 04</span></div><div class="split-heading"><h2 id="principle-title">{{principle_heading}}</h2><p>{{principle_intro}}</p></div>
+    <div class="principle-card"><p class="small-label">STOPGRAD REGRESSION PRINCIPLE · INFORMAL</p><p>{{principle_setup}}</p><div class="math">\[\mathcal{L}[f]=\tfrac12\,\mathbb E_{x,y}\left\|f(x)-\operatorname{sg}\{T[f,y](x)\}\right\|^2.\]</div><p>{{principle_result}}</p><div class="math accent-math">\[f^*(x)=T\!\left[f^*,\mathbb E[y\mid x]\right](x).\]</div><p class="footnote">{{principle_note}}</p></div>
+    <div class="applications"><div><span>01</span><strong>Reinforcement learning</strong><p>Bellman-style targets</p></div><div><span>02</span><strong>Flow maps</strong><p>MeanFlow and self-distillation</p></div><div><span>03</span><strong>Diffusion samplers</strong><p>Adjoint regression objectives</p></div></div>
+    <div class="design-note"><p class="small-label">FROM ANALYSIS TO DESIGN</p><h3>{{design_heading}}</h3><p>{{design_body}}</p></div>
+  </section>
+  <section class="section" aria-labelledby="convergence-title"><div class="section-label"><span>THE SECOND RESULT</span><span>03 / 04</span></div><div class="split-heading"><h2 id="convergence-title">{{convergence_heading}}</h2><p>{{convergence_intro}}</p></div>
+    <figure class="paper-figure"><img src="assets/convergence.png" alt="Eulerian and Lagrangian flow maps as compositions of the true flow and the initial model, with the hand-off moving as optimization proceeds."><figcaption>{{convergence_caption}}</figcaption></figure>
+    <div class="handoff" id="handoff"><div class="handoff-header"><div><p class="small-label">EXPLORE THE IDEA</p><h3>{{handoff_heading}}</h3><p>{{handoff_intro}}</p></div><div class="tau-value">τ = <output id="tau-output" for="tau">0.8</output></div></div><label for="tau">Optimization time <span>Drag to change</span></label><input id="tau" type="range" min="0" max="4" step="0.1" value="0.8"><div class="legend"><span><i class="true-key"></i> True flow \(F^*\)</span><span><i class="initial-key"></i> Initial model \(F_0\)</span></div><div class="flow-row"><strong>Eulerian</strong><div><div class="flow-bar"><div class="true-segment" id="euler-true"></div><div class="initial-segment" id="euler-initial"></div></div><div class="axis"><span>t</span><span>physical time →</span><span>u</span></div></div></div><div class="flow-row"><strong>Lagrangian</strong><div><div class="flow-bar"><div class="initial-segment" id="lag-initial"></div><div class="true-segment" id="lag-true"></div></div><div class="axis"><span>t</span><span>physical time →</span><span>u</span></div></div></div></div>
+    <p class="caveat">{{convergence_caveat}}</p>
+  </section>
+  <section class="section citation" aria-labelledby="citation-title"><div class="section-label"><span>REFERENCE</span><span>04 / 04</span></div><div class="citation-heading"><div><h2 id="citation-title">{{citation_heading}}</h2><p>{{citation_intro}}</p></div><a class="button button-dark" href="https://arxiv.org/abs/2609.16222">Paper on arXiv <span>↗</span></a></div><div class="bib-header"><span>BIBTEX</span><button id="copy-bib" type="button">Copy citation</button></div><pre id="bibtex">@inproceedings{shen2026stopgrads,
+  title = {How I learned to stop worrying and love {StopGrads}: Stationarity, Convergence, and a case study on Flow Map Learning},
+  author = {Max W. Shen and Mark Goldstein and Zichu Wang and Aahlad Puli and Rajesh Ranganath},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2026},
+  url = {https://neurips.cc/virtual/2026/poster/149145}
+}</pre></section>
+</main><footer><div><span>STOPGRADS <b>↗</b></span><span>NeurIPS 2026 · <a href="https://github.com/maxwshen/stopgrad">Code</a> · <a href="https://arxiv.org/abs/2609.16222">Paper</a></span></div></footer>
+</body></html>
